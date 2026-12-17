@@ -49,3 +49,30 @@ $on-laptop:        800px !default;
   "minima/layout",
   "minima/syntax-highlighting"
 ;
+// Import partials.
+@import
+  "minima/base",
+  "minima/layout",
+  "minima/syntax-highlighting"
+;
+
+/* Per-image alignment & sizing (applied via kramdown IAL on <img>):
+   e.g. ![alt](image.avif){: .centered width="50%"} */
+.post-content img.centered {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* All displays: images never grow taller than the display height
+   (aspect ratio is preserved when this caps the height) */
+.post-content img {
+  max-height: 100vh;
+}
+
+/* Mobile: ignore per-image widths */
+@include media-query($on-palm) {
+  .post-content img {
+    width: auto; /* cancels desktop width="X%" attributes */
+  }
+}
