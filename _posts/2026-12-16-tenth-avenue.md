@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Tenth Avenue"
+title: "Tenth Avenue Bandung"
 categories: architecture
 permalink: /:year:month:day-:title
 excerpt: "An adaptive reuse of an old supermarket/warehouse into an exciting new lifestyle shopping center, targeting middle-class young families in Bandung."
