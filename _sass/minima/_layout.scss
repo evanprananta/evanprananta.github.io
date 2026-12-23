@@ -202,6 +202,15 @@
   color: $grey-color;
 }
 
+.post-featured {
+  font-size: $small-font-size;
+  font-weight: 600;
+  color: $brand-color;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-left: 0.5rem;
+}
+
 .post-link {
   display: block;
   @include relative-font-size(1.5);

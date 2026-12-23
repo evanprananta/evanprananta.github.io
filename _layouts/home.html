@@ -12,10 +12,23 @@ layout: default
   {%- if site.posts.size > 0 -%}
     <br>
     <ul class="post-list">
-      {%- for post in site.posts -%}
+      {%- comment -%}
+        Posts with hidden: true are left off the homepage entirely.
+        Among the rest, featured: true posts come first, followed by all
+        other posts. Both groups keep site.posts' default newest-first
+        order, since where_exp and concat preserve it.
+      {%- endcomment -%}
+      {%- assign visible_posts = site.posts | where_exp: "post", "post.hidden != true" -%}
+      {%- assign featured_posts = visible_posts | where_exp: "post", "post.featured == true" -%}
+      {%- assign regular_posts = visible_posts | where_exp: "post", "post.featured != true" -%}
+      {%- assign ordered_posts = featured_posts | concat: regular_posts -%}
+      {%- for post in ordered_posts -%}
       <li>
         {%- assign date_format = site.minima.date_format | default: "%B %Y" -%}
         <span class="post-meta">{{ post.date | date: date_format }}</span>
+        {%- if post.featured -%}
+          <span class="post-featured">Featured</span>
+        {%- endif -%}
 
         <h3>
           <a class="post-link" href="{{ post.url | relative_url }}">

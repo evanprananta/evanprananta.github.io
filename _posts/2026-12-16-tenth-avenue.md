@@ -5,6 +5,7 @@ categories: architecture
 permalink: /:year:month:day-:title
 excerpt: "An adaptive reuse of an old supermarket/warehouse into an exciting new lifestyle shopping center, targeting middle-class young families in Bandung."
 image: /assets/images/2026-12-16-tenth-avenue/hero.webp
+featured: true
 ---
 
 ![Tenth Avenue at dusk]({{ site.baseurl }}/assets/images/2026-12-16-tenth-avenue/hero.webp)
